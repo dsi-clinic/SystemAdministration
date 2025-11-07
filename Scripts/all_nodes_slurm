@@ -1,0 +1,47 @@
+#!/bin/bash
+
+# Check if a host file is provided as an argument
+if [ -z "$1" ]; then
+    echo "Usage: $0 <host_file>"
+    exit 1
+fi
+
+HOST_FILE="$1"
+
+# Check if the host file exists
+if [ ! -f "$HOST_FILE" ]; then
+    echo "Error: Host file '$HOST_FILE' not found."
+    exit 1
+fi
+
+# Loop through each host in the file
+while IFS= read -r host; do
+    # Skip empty lines
+    if [ -z "$host" ]; then
+        continue
+    fi
+
+    echo "=================================================="
+    echo "Connecting to host: $host"
+    echo "=================================================="
+
+    # SSH into the host and run commands.
+    # The ' heredoc ' sends the commands to the remote shell.
+    # The -t option forces pseudo-terminal allocation, which is often needed for sudo.
+    ssh -t "$host" <<EOF
+sudo su -
+puppet agent -t
+exit
+EOF
+
+    # Check the exit status of the SSH command
+    if [ $? -eq 0 ]; then
+        echo "Successfully ran commands on $host"
+    else
+        echo "Error running commands on $host"
+    fi
+    echo "" # Add a blank line for readability between hosts
+
+done < "$HOST_FILE"
+
+echo "Script finished."
