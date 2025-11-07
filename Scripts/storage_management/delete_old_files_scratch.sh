@@ -27,7 +27,7 @@ else
 fi
 
 #Create a new log File for the output, with the day, month and year
-LogFile="/var/log/dlFilesScratch_$(date '+%d-%b-%Y').log"
+LogFile="/var/log/delete_old_files_scratch_$(date '+%d-%b-%Y').log"
 touch "$LogFile"
 
 #Saving the date that the script is being executed
