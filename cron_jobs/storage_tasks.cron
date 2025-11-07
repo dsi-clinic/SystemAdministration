@@ -1,0 +1,7 @@
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin 
+
+# Script for changing directory group ownership, running every Monday at 12:05 a.m.
+5 0 * * MON root /etc/cron.daily/ch_group_script.sh 
+
+# Script to locate and delete files older than 60 days in scratch
+0 0 * * MON root /etc/cron.daily/delete_old_files_scratch.sh

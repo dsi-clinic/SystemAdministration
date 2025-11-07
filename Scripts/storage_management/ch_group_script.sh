@@ -26,7 +26,7 @@ else
 fi
 
 #Create a new log File for the ouput, with the day, month and year
-LogFile="/var/log/chGroupScript_$(date '+%d-%b-%Y').log"
+LogFile="/var/log/ch_group_script_$(date '+%d-%b-%Y').log"
 touch "$LogFile"
 
 #Saving the date that the script is being executed
@@ -46,5 +46,4 @@ for dir in "$Path"/*/; do
 done
 
 echo "Script execution completed at $(date | awk '{printf "%s\n", $4}')" >> "$LogFile"
-
 
