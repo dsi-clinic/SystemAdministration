@@ -1,0 +1,15 @@
+certs/**/*.pem
+certs/**/*.key
+certs/**/*.crt
+certs/**/*.csr
+certs/**/*.der
+certs/**/*.pfx
+certs/**/*.p12
+certs/**/*.cer
+certs/**/*.jks
+
+logs/
+
+# Allow placeholder files
+!certs/.gitkeep
+!logs/.gitkeep
